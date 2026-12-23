@@ -1,0 +1,29 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Pace logic
+        run: node tests/pace.test.mjs
+      - name: Translations
+        run: node tests/i18n.test.mjs
+      - name: Manifest is valid JSON
+        run: jq -e '.id and .entryPoints.barWidget' manifest.json
+      - name: Probe script
+        run: shellcheck probe.sh
