@@ -26,6 +26,13 @@ come from. It was built on 4.0.0.alpha. Update it with
 To move it: `omarchy bar put mitchsmoot.omaibar --after omarchy.keyboard-layout`,
 or `omarchy bar move`.
 
+**Dragged it off the bar?** That takes it out of your layout but doesn't
+uninstall it, and your history and choices are kept. Put it back with:
+
+```bash
+omarchy bar put mitchsmoot.omaibar --section right
+```
+
 ## Reading it
 
 **In the bar**, each agent gets its logo and up to two meters of what's left:
