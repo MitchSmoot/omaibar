@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "mitchsmoot.omaibar",
+  "name": "OmAIbar",
+  "version": "1.0.0",
+  "author": "Mitch Smoot",
+  "license": "MIT",
+  "description": "After recent AI use, shows pace-colored meters for the allowance left on each agent used, with a hover card of usage charts that pins on click.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "OmAIbar",
+    "description": "Remaining-allowance meters colored by pace while you're using AI; hidden otherwise.",
+    "category": "AI",
+    "aliases": [
+      "omaibar",
+      "ai usage"
+    ],
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "activeMinutes": 60,
+      "refreshWhileActive": true,
+      "refreshWhileActiveSec": 300,
+      "showMark": true,
+      "display": "recent"
+    },
+    "schema": [
+      {
+        "key": "display",
+        "type": "enum",
+        "label": "Show meters for",
+        "options": [
+          "recent",
+          "last",
+          "all"
+        ],
+        "defaultValue": "recent",
+        "description": "recent: every agent used within the time below; last: only the agent used last; all: every agent with limits. The chips in the card change it too."
+      },
+      {
+        "key": "activeMinutes",
+        "type": "integer",
+        "label": "Show meters for (minutes after last use)",
+        "min": 5,
+        "max": 1440,
+        "step": 5,
+        "defaultValue": 60
+      },
+      {
+        "key": "refreshWhileActive",
+        "type": "boolean",
+        "label": "Refresh limits while in use",
+        "defaultValue": true,
+        "description": "While an agent is in use, ask its provider for fresh limits (omarchy-agent-usage-update --limits-only) at most once per interval."
+      },
+      {
+        "key": "refreshWhileActiveSec",
+        "type": "integer",
+        "label": "Limit refresh interval while in use (seconds)",
+        "min": 120,
+        "max": 3600,
+        "step": 30,
+        "defaultValue": 300
+      },
+      {
+        "key": "showMark",
+        "type": "boolean",
+        "label": "Show the agent's mark beside the meters",
+        "defaultValue": true
+      }
+    ]
+  },
+  "repository": "https://github.com/MitchSmoot/omaibar"
+}
